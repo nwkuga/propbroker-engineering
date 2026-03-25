@@ -1,0 +1,59 @@
+# CI/CD Pipeline — Placeholder
+#
+# This workflow is a placeholder demonstrating awareness of CI/CD practices.
+# The actual pipeline for this proprietary project runs in a private environment.
+#
+# What a full pipeline would include:
+#
+# Trigger: push to main, pull_request to main
+#
+# Jobs:
+#
+# 1. lint
+#    - ruff check app/ bot/ broker_selector/
+#    - mypy app/ (strict mode on services/)
+#
+# 2. test
+#    - spin up postgres:16 service container
+#    - USE_MOCK_MT5=true
+#    - alembic upgrade head
+#    - pytest tests/ -v --cov=app --cov-report=xml
+#    - upload coverage to codecov
+#
+# 3. build-agent
+#    - python build_agent.py
+#    - verify agent binary starts and exits cleanly
+#
+# 4. security-scan
+#    - bandit -r app/ -ll
+#    - safety check
+#    - check for secrets with gitleaks
+#
+# 5. deploy (main branch only, after all checks pass)
+#    - SSH to VPS
+#    - git pull
+#    - alembic upgrade head
+#    - systemctl restart propbroker-api
+#    - curl /health → verify ok
+#    - notify Telegram on success/failure
+#
+# Notes on test strategy:
+# - Unit tests: service layer with MockConnector (no real MT5)
+# - Integration tests: repository layer with real PostgreSQL (Docker service)
+# - No E2E tests with real MT5 (would require a funded terminal)
+# - The MockConnector implements the full TerminalConnector ABC,
+#   making all service-layer logic testable without any MT5 dependency
+
+name: placeholder
+
+on:
+  # This workflow does not run — it exists as documentation only
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    if: false  # never runs
+    steps:
+      - name: placeholder
+        run: echo "See comments in this file for pipeline design"
